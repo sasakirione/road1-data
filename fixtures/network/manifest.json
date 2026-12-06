@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "dataVersion": "2026-12-01",
+  "zoom": 14,
+  "coverage": [
+    {
+      "minX": 14552,
+      "maxX": 14553,
+      "minY": 6451,
+      "maxY": 6452
+    }
+  ],
+  "license": "ODbL-1.0",
+  "attribution": "© OpenStreetMap contributors"
+}
