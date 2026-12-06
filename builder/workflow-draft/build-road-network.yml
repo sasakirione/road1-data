@@ -1,0 +1,81 @@
+# 道路網タイルを月に1回作り直すワークフローの案（まだ有効にしていない）。
+# 手で何回か動かして安定したら、.github/workflows/ に移す。
+#
+# 方針：
+# - タイル（首都圏で数千枚）は git にコミットしない。毎月の全差し替えで履歴が膨らみ、
+#   GitHub の推奨サイズ（1GB）をすぐ超えるため。
+# - かわりに Pages の公開元を「GitHub Actions」に切り替え、リポジトリの中身（道路パックの
+#   manifest.json・packs/）に、その場で作った network/ を足したものを毎回デプロイする。
+#   → 切り替えると、道路パックの公開もこのワークフロー経由になる（push のたびに動かす）。
+# - 失敗したら（テスト・検査のどちらかが落ちたら）デプロイしない。前の版がそのまま残る。
+
+name: Build road network
+
+on:
+  schedule:
+    - cron: "0 18 3 * *"   # 毎月3日 03:00 JST。Geofabrik の抽出データは毎日更新される
+  workflow_dispatch:
+  push:
+    branches: [main]       # 道路パックの更新も Pages に出すため
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install builder
+        run: pip install -e "builder[dev]"
+
+      - name: Test builder
+        working-directory: builder
+        run: |
+          pytest -q
+          mypy
+
+      - name: Download Kanto extract
+        run: |
+          mkdir -p data
+          curl -fsSL -o data/kanto-latest.osm.pbf https://download.geofabrik.de/asia/japan/kanto-latest.osm.pbf
+          curl -fsSL -o data/kanto-latest.osm.pbf.md5 https://download.geofabrik.de/asia/japan/kanto-latest.osm.pbf.md5
+          (cd data && md5sum -c kanto-latest.osm.pbf.md5)
+
+      - name: Build tiles
+        run: build-road-network build data/kanto-latest.osm.pbf --out network --region capital
+
+      - name: Verify tiles
+        run: build-road-network verify network
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp -R manifest.json packs .nojekyll _site/
+          cp -R network _site/network
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
