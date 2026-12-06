@@ -64,6 +64,13 @@ python3 -m venv .venv
 
 `--data-version` を省くと、.osm.pbf のヘッダーのレプリケーション日時の日付（例 `2026-12-01`）を版にする。
 
-## 月1回の自動化
+## 公開（GitHub Actions）
 
-`workflow-draft/build-road-network.yml` が案。手で動かして安定してから `.github/workflows/` に移す。
+`.github/workflows/pages.yml` が、道路パックと道路網をまとめて Pages にデプロイする。
+タイルは git にコミットしない（約 500MB を毎月差し替えると履歴が膨らむ）。
+
+- 毎月3日と、手で動かして「作り直す」を選んだとき：関東の抽出データを落としてタイルを作り直す
+- main への push：前に作ったタイルを Actions のキャッシュから戻して使う。消えていたら作り直す
+- テストか `verify` が落ちたらデプロイしない
+
+前提として、リポジトリの Settings → Pages → Source を「GitHub Actions」にしておく。
