@@ -1,0 +1,27 @@
+road1 道路網タイル（network/ 以下のファイル）のライセンス
+==========================================================
+
+このディレクトリの道路網データ（manifest.json と tiles/ 以下のタイル）は、
+OpenStreetMap のデータから作った派生データベースです。
+
+Open Data Commons Open Database License (ODbL) 1.0 のもとで公開します。
+  https://opendatacommons.org/licenses/odbl/1-0/  （全文）
+  https://opendatacommons.org/licenses/dbcl/1-0/  （個々の内容は Database Contents License 1.0）
+
+出典の表記:
+  © OpenStreetMap contributors
+  https://www.openstreetmap.org/copyright
+
+元のデータ:
+  Geofabrik の地域抽出データ（関東）
+  https://download.geofabrik.de/asia/japan/kanto.html
+
+作り方:
+  road1-data リポジトリの builder/（road_network パッケージ）で、
+  歩ける道を選び、交差点で辺に切り、z14 のタイルに振り分けています。
+  同じ手順で、元のデータからこのデータベースを作り直せます。
+
+This directory contains a derivative database of OpenStreetMap data,
+made available under the Open Database License 1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+© OpenStreetMap contributors
