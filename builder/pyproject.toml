@@ -1,0 +1,32 @@
+[project]
+name = "road-network-builder"
+version = "0.1.0"
+description = "OSM から road1 の道路網タイル（形式 v1）を作るビルダー"
+requires-python = ">=3.12"
+dependencies = ["osmium>=4.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.10"]
+
+[project.scripts]
+build-road-network = "road_network.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
+packages = ["road_network"]
+
+[[tool.mypy.overrides]]
+module = ["osmium", "osmium.*"]
+ignore_missing_imports = true
