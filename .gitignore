@@ -5,4 +5,4 @@ __pycache__/
 *.egg-info/
 # 大きい入力（Geofabrik の抽出データなど）はリポジトリに入れない
 *.osm.pbf
-data/
+/data/

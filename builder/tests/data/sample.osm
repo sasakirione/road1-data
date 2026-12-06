@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  手で書いた小さい OSM データ。z14 のタイル (14552, 6451) と (14553, 6451) の境界（経度 139.76806640625）をまたぐ。
+  期待する辺（小さいノードIDの端から）：
+    1-2         primary「テスト通り」
+    1-15-16-17-1 path の輪（via 15）
+    2-3         primary「テスト通り」。タイルの境界をまたぐ
+    2-5         residential
+    2-6-7       residential。way 101 と 102 の切れ目（6）は交差点でないのでつなぐ
+    3-4         primary「テスト通り」。3 と 4 を結ぶ辺がほかにもあるが、中間ノードがないので via なし
+    3-12-13-4   footway（via 12）
+    4-14        service
+  入れないもの：歩道（103）、motorway（104）、立ち入れない道（108）、highway のない way（109）
+-->
+<osm version="0.6" generator="handwritten" timestamp="2026-12-01T21:00:00Z">
+  <node id="1"  lat="35.6850" lon="139.7600" version="1"/>
+  <node id="2"  lat="35.6850" lon="139.7650" version="1"/>
+  <node id="3"  lat="35.6850" lon="139.7700" version="1"/>
+  <node id="4"  lat="35.6850" lon="139.7750" version="1"/>
+  <node id="5"  lat="35.6870" lon="139.7650" version="1"/>
+  <node id="6"  lat="35.6830" lon="139.7650" version="1"/>
+  <node id="7"  lat="35.6820" lon="139.7660" version="1"/>
+  <node id="8"  lat="35.6851" lon="139.7600" version="1"/>
+  <node id="9"  lat="35.6851" lon="139.7750" version="1"/>
+  <node id="10" lat="35.6900" lon="139.7600" version="1"/>
+  <node id="11" lat="35.6900" lon="139.7750" version="1"/>
+  <node id="12" lat="35.6860" lon="139.7710" version="1"/>
+  <node id="13" lat="35.6860" lon="139.7740" version="1"/>
+  <node id="14" lat="35.6850" lon="139.7780" version="1"/>
+  <node id="15" lat="35.6840" lon="139.7590" version="1"/>
+  <node id="16" lat="35.6830" lon="139.7600" version="1"/>
+  <node id="17" lat="35.6840" lon="139.7610" version="1"/>
+  <node id="18" lat="35.6880" lon="139.7700" version="1"/>
+  <node id="19" lat="35.6880" lon="139.7720" version="1"/>
+  <way id="100" version="1">
+    <nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="4"/>
+    <tag k="highway" v="primary"/><tag k="name" v="テスト通り"/>
+  </way>
+  <way id="101" version="1">
+    <nd ref="5"/><nd ref="2"/><nd ref="6"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="102" version="1">
+    <nd ref="6"/><nd ref="7"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="103" version="1">
+    <nd ref="8"/><nd ref="9"/>
+    <tag k="highway" v="footway"/><tag k="footway" v="sidewalk"/>
+  </way>
+  <way id="104" version="1">
+    <nd ref="10"/><nd ref="11"/>
+    <tag k="highway" v="motorway"/>
+  </way>
+  <way id="105" version="1">
+    <nd ref="3"/><nd ref="12"/><nd ref="13"/><nd ref="4"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <way id="106" version="1">
+    <nd ref="4"/><nd ref="14"/>
+    <tag k="highway" v="service"/>
+  </way>
+  <way id="107" version="1">
+    <nd ref="1"/><nd ref="17"/><nd ref="16"/><nd ref="15"/><nd ref="1"/>
+    <tag k="highway" v="path"/>
+  </way>
+  <way id="108" version="1">
+    <nd ref="18"/><nd ref="19"/>
+    <tag k="highway" v="service"/><tag k="access" v="private"/>
+  </way>
+  <way id="109" version="1">
+    <nd ref="18"/><nd ref="19"/>
+    <tag k="building" v="yes"/>
+  </way>
+</osm>
